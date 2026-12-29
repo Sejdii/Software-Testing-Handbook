@@ -30,6 +30,7 @@ nav:
   - integration/integration_tests.md
   - module/module_tests.md
   - avoid.md
+  - verification/deterministic_verification.md
 markdown_extensions:
   - pymdownx.highlight:
       anchor_linenums: true
