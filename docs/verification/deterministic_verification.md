@@ -159,3 +159,5 @@ A check that runs only when somebody remembers it gives little value.
 - **Exceptions are visible.** A disabled rule needs a reason, and the reviewer sees it. Changes to the check configuration are reviewed carefully, because it is easy to make a check pass by weakening it.
 
 For AI agents, write the command in the instructions file of the repository (for example `AGENTS.md` or `CLAUDE.md`) and require it to pass before a commit.
+
+An instruction can be forgotten or ignored, so you can also run the checks in a hook. The agent's harness then runs them automatically, and a failed check sends the agent back to fix the problem. See [Run your checks in a hook](https://claude.dev/blog/rethinking-claude-code-best-practices/#run-your-checks-in-a-hook) for how to do it in Claude Code.
