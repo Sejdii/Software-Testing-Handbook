@@ -16,9 +16,9 @@ This guide has a few goals:
 - To show why commonly accepted practices, like writing a unit test for every class, may not always be the best approach for your project.
 - To explain the importance of a healthy test pyramid and provide guidance on how to achieve it.
 
-## Standards and Verification
+## Coding Standards
 
-[Coding Standards: Testing](./CODING_STANDARDS.md) defines expectations for automated tests. [Deterministic Verification](./DETERMINISTIC_VERIFICATION.md) describes the preferred direction for enforcing checkable rules automatically and reserving human or LLM review for questions that require judgment.
+[Coding Standards: Testing](./CODING_STANDARDS.md) defines expectations for automated tests.
 
 ## Feedback and Contribution
 
