@@ -158,6 +158,12 @@ A check that runs only when somebody remembers it gives little value.
 - **Error messages say how to fix the problem.** This helps people, and even more AI agents.
 - **Exceptions are visible.** A disabled rule needs a reason, and the reviewer sees it. Changes to the check configuration are reviewed carefully, because it is easy to make a check pass by weakening it.
 
-For AI agents, write the command in the instructions file of the repository (for example `AGENTS.md` or `CLAUDE.md`) and require it to pass before a commit.
+For AI agents, write the command in the instructions file of the repository (for example `AGENTS.md` or `CLAUDE.md`) and require it to pass before a commit. See [Agent Instructions](agent_instructions.md) for more rules to put there, such as handling flaky tests.
 
 An instruction can be forgotten or ignored, so you can also run the checks in a hook. The agent's harness then runs them automatically, and a failed check sends the agent back to fix the problem. See [Run your checks in a hook](https://claude.dev/blog/rethinking-claude-code-best-practices/#run-your-checks-in-a-hook) for how to do it in Claude Code.
+
+## Maintaining the Verification System
+
+- A change must not be able to weaken the rules that decide whether that same change passes.
+- Tests and rules may evolve, but changes to gating policy need independent approval and must not silently relax the gate for their own change.
+- Prune redundant tests, obsolete rules, and low-value verification steps. Maintain the verification harness like production code.

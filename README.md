@@ -18,7 +18,7 @@ This guide has a few goals:
 
 ## Coding Standards
 
-[Coding Standards: Testing](./CODING_STANDARDS.md) defines expectations for automated tests.
+[Coding Standards: Testing](./CODING_STANDARDS.md) defines expectations for automated tests. [Agent Instructions](./docs/verification/agent_instructions.md) lists the rules for AI agents, for example how to handle flaky tests.
 
 ## Feedback and Contribution
 
