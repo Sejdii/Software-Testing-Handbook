@@ -1,5 +1,7 @@
 # Agent Instructions
 
+Rules for AI agents that write and run tests. Copy them to the instructions file of your repository (for example `AGENTS.md` or `CLAUDE.md`). See [Deterministic Verification](deterministic_verification.md) for the checks these rules complement.
+
 ## Flaky Tests
 
 - A test that sometimes passes without a relevant code change is a reliability defect. Don't rerun it until it passes and call the change verified.
