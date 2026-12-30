@@ -161,3 +161,9 @@ A check that runs only when somebody remembers it gives little value.
 For AI agents, write the command in the instructions file of the repository (for example `AGENTS.md` or `CLAUDE.md`) and require it to pass before a commit.
 
 An instruction can be forgotten or ignored, so you can also run the checks in a hook. The agent's harness then runs them automatically, and a failed check sends the agent back to fix the problem. See [Run your checks in a hook](https://claude.dev/blog/rethinking-claude-code-best-practices/#run-your-checks-in-a-hook) for how to do it in Claude Code.
+
+## Maintaining the Verification System
+
+- A change must not be able to weaken the rules that decide whether that same change passes.
+- Tests and rules may evolve, but changes to gating policy need independent approval and must not silently relax the gate for their own change.
+- Prune redundant tests, obsolete rules, and low-value verification steps. Maintain the verification harness like production code.

@@ -9,8 +9,6 @@ These rules apply to all automated tests.
 | Sociable unit test | A unit test that uses real implementations of collaborators. It uses in-memory substitutes for external systems. |
 | Solitary unit test | A unit test that replaces all collaborators with mocks. |
 | Module test | A test of a complete use case through an incoming adapter. It includes real business logic and real outgoing adapters. |
-| End-to-end (E2E) test | A test of a real user flow through the running application and its relevant system boundaries. |
-| Property-based test | A test that checks a general property over many generated inputs instead of only hand-picked examples. |
 | Differential test | A test that compares the observable behavior of an existing implementation with a replacement on the same inputs. |
 
 ## Verification Principles
@@ -124,25 +122,12 @@ A mapper that needs mocks for its own dependencies is a design problem. Mappers 
 - Intentional differences should be documented and approved. An unexplained difference is a possible regression, not an automatic update to the expected result.
 - Review evidence should identify the baseline revision or captured outputs, the inputs compared, and the results. The reviewer shouldn't need to reconstruct the original implementation.
 
-## Maintaining the Verification System
-
-- A change must not be able to weaken the rules that decide whether that same change passes.
-- Tests and rules may evolve, but changes to gating policy need independent approval and must not silently relax the gate for their own change.
-- Prune redundant tests, obsolete rules, and low-value verification steps. Maintain the verification harness like production code.
-
 ## Practices to Avoid
 
 ### Waiting
 
 - A test shouldn't use fixed delays (`sleep`).
 - Fix: wait for a condition with a timeout.
-
-### Ignoring Flaky Tests
-
-- A test that sometimes passes without a relevant code change is a reliability defect. Don't rerun it until it passes and call the change verified.
-- Don't skip a flaky test, add fixed delays, or weaken its assertions to hide the failure.
-- Fix: preserve failure evidence, investigate the root cause, and verify the repair.
-- If the root cause remains unresolved, require human approval before quarantining or deleting the test. Record the reason, the coverage lost, and follow-up ownership; make any quarantine visible in verification results.
 
 ### Interaction Verification
 
